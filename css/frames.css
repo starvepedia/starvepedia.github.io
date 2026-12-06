@@ -1,0 +1,167 @@
+/* Khung, hàng và nút dựng từ hình giao diện của game (thư mục img). Nạp sau style.css. */
+:root { --wood-fill: #392b1b; --cream-text: #f1dfae; }
+
+/* ---------- Khung gỗ lớn ---------- */
+main, nav {
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: linear-gradient(var(--wood-fill), var(--wood-fill)) no-repeat;
+}
+main { margin-top: 4px; padding: 52px 34px 46px; background-position: 9px 32px; background-size: calc(100% - 18px) calc(100% - 55px); }
+nav { margin-top: 4px; padding: 36px 14px 30px; background-position: 6px 21px; background-size: calc(100% - 12px) calc(100% - 36px); }
+
+main::before, main::after, nav::before, nav::after { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; background-repeat: no-repeat; }
+main::before {
+  top: 0; height: 39px;
+  background-image: url("../img/dlg_crown_top_fg.png"), url("../img/dlg_topleft.png"), url("../img/dlg_topright.png"), url("../img/dlg_top.png");
+  background-position: center bottom, left bottom, right bottom, center bottom;
+  background-size: 145px 37px, 60px 39px, 60px 39px, calc(100% - 118px) 14px;
+}
+main::after {
+  bottom: 0; height: 31px;
+  background-image: url("../img/dlg_crown_bottom_fg.png"), url("../img/dlg_bottomleft.png"), url("../img/dlg_bottomright.png"), url("../img/dlg_bottom.png");
+  background-position: center top, left top, right top, center top;
+  background-size: 67px 28px, 60px 31px, 60px 31px, calc(100% - 118px) 14px;
+}
+nav::before {
+  top: 0; height: 26px;
+  background-image: url("../img/dlg_crown_top_fg.png"), url("../img/dlg_topleft.png"), url("../img/dlg_topright.png"), url("../img/dlg_top.png");
+  background-position: center bottom, left bottom, right bottom, center bottom;
+  background-size: 96px 25px, 40px 26px, 40px 26px, calc(100% - 78px) 9px;
+}
+nav::after {
+  bottom: 0; height: 21px;
+  background-image: url("../img/dlg_crown_bottom_fg.png"), url("../img/dlg_bottomleft.png"), url("../img/dlg_bottomright.png"), url("../img/dlg_bottom.png");
+  background-position: center top, left top, right top, center top;
+  background-size: 45px 19px, 40px 21px, 40px 21px, calc(100% - 78px) 9px;
+}
+
+h2 { color: var(--cream-text); border: 0; text-align: center; text-shadow: 2px 2px 0 #000; }
+
+/* ---------- Hàng tối chứa chữ ---------- */
+nav a, .box, .fact, .tip {
+  position: relative;
+  background: none;
+  border-style: solid;
+  border-color: transparent;
+  border-radius: 0;
+  border-image: url("../img/serverlist_listitem_normal.png") 16 30 fill / 12px 20px stretch;
+}
+nav a { margin: 2px 0; border-width: 4px 8px; color: var(--cream-text); }
+nav a:hover { background: none; }
+nav a.active { background: none; border-image-source: url("../img/serverlist_listitem_selected.png"); }
+.box { border-width: 12px 18px; }
+.box h3 { color: var(--cream-text); }
+.fact { border-width: 8px 14px; }
+.tip { border-width: 8px 10px; }
+.stack { gap: 12px; }
+
+/* ---------- Bốn góc sáng khi rê chuột hoặc đang chọn ---------- */
+nav a::after, .box::after, .fact::after, .tip::after, .node::after {
+  content: "";
+  position: absolute;
+  inset: -9px -13px;
+  border-style: solid;
+  border-width: 10px 20px;
+  border-image: url("../img/serverlist_listitem_hover.png") 20 40 stretch;
+  opacity: 0;
+  pointer-events: none;
+}
+nav a::after { inset: -7px -11px; }
+.tip::after, .fact::after { inset: -8px -10px; }
+nav a:hover::after, nav a:focus-visible::after, nav a.active::after,
+.box:hover::after, .fact:hover::after, .tip:hover::after,
+.node:hover::after, .node:focus-visible::after { opacity: 1; animation: bracket .9s ease-in-out infinite alternate; }
+.box:has(.tip:hover)::after { opacity: 0; }
+/* khung lớn chứa nhiều khung nhỏ (hoặc đang mở rộng) không có bốn góc, vì vẽ lại cả khung rất nặng; góc chỉ nằm ở các khung nhỏ bên trong */
+.box:has(.box, .fact, .tip, .node, .rorder, .rfight, .rcollapse, .cards, .stack):hover::after, .box[open]:hover::after, .box.rcollapse[open]::after { opacity: 0; animation: none; }
+/* dãn bằng lề cố định (vài px) thay vì scale theo kích thước, để khung lớn không bị bốn góc toả xa */
+@keyframes bracket { to { margin: -2px -3px; } }
+@media (prefers-reduced-motion: reduce) { *::after { animation: none !important; } }
+
+.node::after { inset: -8px; border-width: 7px 13px; }
+
+/* ---------- Nút vàng ---------- */
+#lang, #sound, #vol-down, #vol-up, #totop, .tabs button, .chips button, .tabs button.active, .chips button.active {
+  background: none !important;
+  border-style: solid;
+  border-color: transparent !important;
+  border-width: 14px 24px;
+  border-radius: 0;
+  border-image: url("../img/button_carny_long_normal.png") 28 48 fill / 14px 24px stretch;
+  padding: 0 4px;
+  color: #2c1d0b !important;
+  font-weight: 700;
+  line-height: 1.2;
+}
+#lang:hover, #sound:hover, #vol-down:hover, #vol-up:hover, .tabs button:hover, .chips button:hover, .tabs button.active, .chips button.active,
+#lang:focus-visible, #sound:focus-visible, #vol-down:focus-visible, #vol-up:focus-visible, .tabs button:focus-visible, .chips button:focus-visible, #totop:hover, #totop:focus-visible { border-image-source: url("../img/button_carny_long_hover.png"); }
+#lang:active, #sound:active, #vol-down:active, #vol-up:active, #totop:active, .tabs button:active, .chips button:active { border-image-source: url("../img/button_carny_long_down.png"); }
+.tabs button:not(.active):not(:hover), .chips button:not(.active):not(:hover) { filter: brightness(.72) saturate(.8); }
+.tabs { border: 0; padding-bottom: 0; }
+.chips { gap: 2px; }
+.chips strong { margin-right: 8px; }
+
+/* ---------- Ô giải thích kỹ năng: khung chữ của game, nằm yên dưới cây ---------- */
+.detail { border-style: solid; border-color: transparent; border-width: 26px 34px; border-image: url("../img/wilson_background_text.png") 62 80 fill / 26px 34px stretch; filter: drop-shadow(0 4px 8px #000b); }
+
+.box a { text-decoration: none; }
+.box a:hover { color: #fff; text-decoration: underline; }
+.cards { gap: 18px; }
+
+@media (max-width: 1000px) { nav { padding-left: 10px; padding-right: 10px; } }
+
+nav a { font-size: 1.4rem; }
+h2 { font-size: 2.5rem; }
+h3, .tabs button { font-size: 1.6rem; }
+.chips button, #lang, #sound, #vol-down, #vol-up { font-size: 1.2rem; }
+
+/* phông game có nét mảnh: tăng cỡ và độ đậm để chữ nhỏ dễ đọc */
+body { font-size: 22px; -webkit-text-stroke: .25px currentColor; }
+.hint, .quote { font-size: 1em; }
+.badge-stat small, .fact small { font-size: .9em; }
+.sources, footer { font-size: 17px; }
+.portrait-column small { font-size: .8em; }
+.brand p { font-size: 1.15rem; }
+.medal .plaque { font-size: 1.2rem; }
+.chips button, #lang, #sound, #vol-down, #vol-up { font-size: 1.3rem; }
+.badge-stat .plaque { font-size: 1.6rem; }
+
+/* ---------- Cột trái đứng yên; cả trang chỉ dùng một thanh cuộn ---------- */
+@media (min-width: 1001px) { nav { position: sticky; top: 12px; } }
+/* cửa sổ thấp: thu cột trái để đủ 10 mục khi đứng yên */
+@media (min-width: 1001px) and (max-height: 809px) {
+  nav a { padding-top: 0; padding-bottom: 0; font-size: 1.2rem; }
+  nav a img { width: 30px; height: 30px; }
+}
+@media (min-width: 1001px) and (min-height: 600px) {
+
+  /* hàng nhóm nhỏ phía trên gọn lại, cùng cỡ với bảng nhân vật */
+  #content > .mgroups { gap: 6px; margin-bottom: 10px; }
+  #content > .mgroups .mgroup { padding: 5px 8px; }
+  #content > .mgroups img { width: 38px; height: 38px; }
+  #content > .mgroups.many { grid-template-columns: repeat(6, 1fr); }
+#content > .mgroups.foodhalves { grid-template-columns: repeat(2, minmax(0, 260px)); justify-content: center; }
+#content > .mgroups.foodhalves .mgroup > div { justify-content: center; font-size: 1.25rem; }
+  #content > .mgroups.many .mgroup > div { gap: 5px; font-size: 1rem; line-height: 1.05; }
+  #content > .mgroups.many img { width: 32px; height: 32px; }
+  /* hàng chọn gọn lại để phần thông tin hiện ra sớm hơn */
+  .roster { max-width: 770px; gap: 5px; margin-bottom: 12px; }
+  main:has(.pane) > h2 { margin-bottom: 6px; font-size: 2.1rem; line-height: 1.15; }
+  main:has(.pane) .tabs { margin-bottom: 8px; }
+  main:has(.pane) .tabs button { font-size: 1.35rem; border-width: 11px 22px; border-image-width: 11px 22px; }
+}
+/* ---------- Thanh chuyển trang gọn ---------- */
+.chips.pager { gap: 4px; }
+.chips.pager button { min-width: 52px; border-width: 10px 18px; border-image-width: 10px 18px; font-size: 1.15rem; }
+.chips.pager button:disabled { opacity: .4; cursor: default; }
+.pjump { width: 3.4em; padding: 4px 2px; font: inherit; font-size: 1.15rem; text-align: center; color: var(--cream-text); background: rgba(0,0,0,.35); border: 1px solid var(--line); border-radius: 8px 5px 9px 6px; appearance: textfield; -moz-appearance: textfield; }
+.pjump::-webkit-inner-spin-button, .pjump::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.pjump:focus { outline: none; border-color: #f6d77a; box-shadow: 0 0 10px #f2c85a88; }
+.pgap.total { margin-left: 10px; }
+
+/* ---------- Nút lên đầu trang, nổi ngay bên cạnh khung ---------- */
+#totop { position: fixed; z-index: 50; bottom: 28px; right: max(10px, calc((100vw - 1280px) / 2 - 98px)); min-width: 84px; font-family: var(--display); font-size: 1.9rem; cursor: pointer; filter: drop-shadow(0 4px 8px #000c); }
+#totop small { display: block; font-size: 1rem; line-height: 1; }
