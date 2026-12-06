@@ -635,10 +635,9 @@ button.rboss { background: none; border: 0; padding: 0; color: inherit; font: in
 /* Nền game: ảnh đã dựng sẵn (JPG nhẹ) đặt trên một lớp cố định riêng, không dùng bộ lọc SVG hay background-attachment: fixed nên cuộn trang mượt */
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url("../img/bg_game.jpg") center / cover no-repeat; transform: translateZ(0); }
 
-.support { max-width: 460px; }
-.support .qr { display: block; width: 100%; max-width: 320px; margin: 8px auto; border-radius: 10px; background: #fff; padding: 8px; }
-.support .qr-wait { display: grid; place-items: center; width: 100%; max-width: 320px; aspect-ratio: 1; margin: 8px auto; border: 2px dashed var(--muted); border-radius: 10px; color: var(--muted); }
-.support .support-thanks { color: var(--muted); text-align: center; margin: 8px 0 0; }
+.support-col .qr { display: block; width: 100%; max-width: 320px; margin: 8px auto; border-radius: 10px; background: #fff; padding: 8px; }
+.support-col .qr-wait { display: grid; place-items: center; width: 100%; max-width: 320px; aspect-ratio: 1; margin: 8px auto; border: 2px dashed var(--muted); border-radius: 10px; color: var(--muted); }
+.support-col .support-thanks { color: var(--muted); text-align: center; margin: 8px 0 0; }
 .fb-card { padding: 10px 12px; margin: 8px 0; border: 1px solid #0006; border-radius: 8px; background: #0003; }
 .fb-card .fb-msg { margin: 0 0 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .fb-foot { display: flex; align-items: center; gap: 10px; color: var(--muted); }
@@ -647,3 +646,18 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .fb-vote.on { outline: 2px solid var(--gold); }
 .pane textarea, #content textarea { width: 100%; box-sizing: border-box; padding: 8px; font: inherit; color: inherit; background: #0005; border: 1px solid #0008; border-radius: 6px; resize: vertical; }
 .fb-status { color: var(--gold); min-height: 1.2em; }
+
+.support-grid { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 16px; align-items: start; }
+.support-grid p { margin: 0 0 10px; }
+.support-col { min-width: 0; }
+@media (max-width: 860px) { .support-grid { grid-template-columns: 1fr; } }
+.fb-intro { color: var(--muted); }
+.fb-vote { display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px 3px 6px; color: var(--gold); font: inherit; cursor: pointer; background: linear-gradient(#3b2a14, #24180a); border: 2px solid #7a5a2a; border-radius: 8px; box-shadow: 0 2px 0 #000; transition: transform .1s, border-color .1s; }
+.fb-vote img { width: 28px; height: 28px; object-fit: contain; filter: drop-shadow(0 2px 2px #000); }
+.fb-vote:hover { border-color: var(--gold); transform: translateY(-1px); }
+.fb-vote:active { transform: translateY(1px); box-shadow: 0 0 0 #000; }
+.fb-vote.on { background: linear-gradient(#8a6420, #5e4212); border-color: #ffe9a0; color: #fff; box-shadow: 0 0 10px #e8a73a99, 0 2px 0 #000; }
+.fb-send { margin: 8px 0 0; padding: 6px 22px; color: #2a1a06; font: inherit; font-size: 1.1rem; cursor: pointer; background: linear-gradient(#ffe9a0, #d9a845); border: 2px solid #7a5a2a; border-radius: 8px; box-shadow: 0 2px 0 #000; }
+.fb-send:hover { filter: brightness(1.1); }
+.fb-send:active { transform: translateY(1px); box-shadow: none; }
+.fb-send:disabled { filter: grayscale(.7); cursor: default; }
