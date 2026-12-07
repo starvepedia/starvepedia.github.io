@@ -215,5 +215,5 @@ main[data-section="roadmap"] { --bg-top: url("../img/bg_roadmap_top.svg"); --bg-
 main[data-section="tips"] { --bg-top: url("../img/bg_tips_top.svg"); --bg-low: url("../img/bg_low_forest.svg"); }
 main[data-section="other"] { --bg-top: url("../img/bg_other_top.svg"); --bg-low: url("../img/bg_low_forest.svg"); }
 main[data-section="mods"] { --bg-top: url("../img/bg_mods_top.svg"); --bg-low: url("../img/bg_low_hills.svg"); }
-main[data-section="events"] { --bg-top: url("../img/bg_other_top.svg"); --bg-low: url("../img/bg_low_eyes.svg"); }
+main[data-section="events"] { --bg-top: url("../img/bg_events_top.svg"); --bg-low: url("../img/bg_events_bottom.svg"); }
 main[data-section="support"] { --bg-top: url("../img/bg_support_top.svg"); --bg-low: url("../img/bg_mech_bottom.svg"); }

@@ -912,3 +912,7 @@ button.rresume:hover, button.rresume:focus-visible { transform: translateY(-3px)
   .ecost img { width: 26px; height: 26px; }
   .ecost b { font-size: .92rem; }
 }
+
+/* chừa chỗ cho dây cờ phía trên và giữ chữ dễ đọc trên nền */
+.eintro { justify-self: center; margin: 22px auto 4px; padding: 5px 18px; color: var(--cream-text); background: #120b05cc; border: 1px solid var(--line); border-radius: 18px; }
+@media (max-width: 640px) { .eintro { margin-top: 8px; padding: 5px 10px; font-size: .88rem; } }
