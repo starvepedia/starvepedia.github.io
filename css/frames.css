@@ -165,3 +165,50 @@ body { font-size: 22px; -webkit-text-stroke: .25px currentColor; }
 /* ---------- Nút lên đầu trang, nổi ngay bên cạnh khung ---------- */
 #totop { position: fixed; z-index: 50; bottom: 28px; right: max(10px, calc((100vw - 1280px) / 2 - 98px)); min-width: 84px; font-family: var(--display); font-size: 1.9rem; cursor: pointer; filter: drop-shadow(0 4px 8px #000c); }
 #totop small { display: block; font-size: 1rem; line-height: 1; }
+
+/* Nền riêng cho từng mục: lớp vẽ phía trên, khung cảnh phía dưới (sinh bằng script) */
+main[data-section="mechanics"],
+main[data-section="characters"],
+main[data-section="mobs"],
+main[data-section="items"],
+main[data-section="biomes"],
+main[data-section="plants"],
+main[data-section="food"],
+main[data-section="bosses"],
+main[data-section="roadmap"],
+main[data-section="tips"],
+main[data-section="other"],
+main[data-section="mods"],
+main[data-section="support"] {
+  padding-bottom: 190px;
+  background:
+    var(--bg-top) 9px 32px / calc(100% - 18px) auto no-repeat,
+    var(--bg-low) left 9px bottom 23px / calc(100% - 18px) auto no-repeat,
+    linear-gradient(#2c2013, #2c2013) 9px 32px / calc(100% - 18px) calc(100% - 55px) no-repeat;
+}
+main[data-section="mechanics"] > h2,
+main[data-section="characters"] > h2,
+main[data-section="mobs"] > h2,
+main[data-section="items"] > h2,
+main[data-section="biomes"] > h2,
+main[data-section="plants"] > h2,
+main[data-section="food"] > h2,
+main[data-section="bosses"] > h2,
+main[data-section="roadmap"] > h2,
+main[data-section="tips"] > h2,
+main[data-section="other"] > h2,
+main[data-section="mods"] > h2,
+main[data-section="support"] > h2 { text-shadow: 3px 3px 0 #000, 0 0 16px #e8a73a88; }
+main[data-section="mechanics"] { --bg-top: url("../img/bg_mech_top.svg"); --bg-low: url("../img/bg_mech_bottom.svg"); }
+main[data-section="characters"] { --bg-top: url("../img/bg_characters_top.svg"); --bg-low: url("../img/bg_mech_bottom.svg"); }
+main[data-section="mobs"] { --bg-top: url("../img/bg_mobs_top.svg"); --bg-low: url("../img/bg_low_eyes.svg"); }
+main[data-section="items"] { --bg-top: url("../img/bg_items_top.svg"); --bg-low: url("../img/bg_low_forest.svg"); }
+main[data-section="biomes"] { --bg-top: url("../img/bg_biomes_top.svg"); --bg-low: url("../img/bg_low_hills.svg"); }
+main[data-section="plants"] { --bg-top: url("../img/bg_plants_top.svg"); --bg-low: url("../img/bg_low_meadow.svg"); }
+main[data-section="food"] { --bg-top: url("../img/bg_food_top.svg"); --bg-low: url("../img/bg_mech_bottom.svg"); }
+main[data-section="bosses"] { --bg-top: url("../img/bg_bosses_top.svg"); --bg-low: url("../img/bg_low_eyes.svg"); }
+main[data-section="roadmap"] { --bg-top: url("../img/bg_roadmap_top.svg"); --bg-low: url("../img/bg_low_hills.svg"); }
+main[data-section="tips"] { --bg-top: url("../img/bg_tips_top.svg"); --bg-low: url("../img/bg_low_forest.svg"); }
+main[data-section="other"] { --bg-top: url("../img/bg_other_top.svg"); --bg-low: url("../img/bg_low_forest.svg"); }
+main[data-section="mods"] { --bg-top: url("../img/bg_mods_top.svg"); --bg-low: url("../img/bg_low_hills.svg"); }
+main[data-section="support"] { --bg-top: url("../img/bg_support_top.svg"); --bg-low: url("../img/bg_mech_bottom.svg"); }
