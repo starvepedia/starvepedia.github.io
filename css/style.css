@@ -862,3 +862,53 @@ button.rresume:hover, button.rresume:focus-visible { transform: translateY(-3px)
 .rgate { display: flex; align-items: center; gap: 8px; margin: 4px 0; color: var(--cream-text); }
 .rgate::before, .rgate::after { content: ""; flex: 1; border-top: 3px dashed var(--tone); filter: brightness(1.8); }
 .rgate span { padding: 4px 14px; background: var(--tone); border: 2px solid #000; border-radius: 20px; box-shadow: 0 0 14px var(--tone); }
+
+/* ---------- Sự kiện đặc biệt ---------- */
+.ecards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ecards.year { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.ecard { padding: 14px 10px 10px; color: var(--cream-text); font: inherit; cursor: pointer; background: radial-gradient(ellipse at 50% 0, color-mix(in srgb, var(--tone) 45%, transparent), transparent 70%), #0006; border: 2px solid #120b04; border-bottom: 5px solid var(--tone); border-radius: 14px 10px 16px 12px; box-shadow: inset 0 0 0 1px var(--line); transition: transform .12s, box-shadow .12s; }
+.ecard:hover, .ecard:focus-visible { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--line), 0 0 18px color-mix(in srgb, var(--tone) 75%, transparent); }
+.ecard > div { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; text-align: center; }
+.ecard .eicon { display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; background: radial-gradient(closest-side, #f6d77a55, #0000); }
+.ecard img { width: 70px; height: 70px; object-fit: contain; filter: drop-shadow(0 4px 5px #000c); transition: transform .12s; }
+.ecard:hover img { transform: scale(1.12) rotate(-6deg); }
+.ecard.fest .eicon { width: 128px; height: 128px; }
+.ecard.fest img { width: 100px; height: 100px; }
+.ecard strong { font-size: 1.25rem; line-height: 1.1; text-shadow: 2px 2px 0 #000; }
+.ecard.fest strong { font-size: 1.5rem; }
+.ecard em { color: var(--muted); font-size: .88rem; font-style: normal; }
+.ecard span { font-size: .95rem; line-height: 1.2; }
+.ecard small { margin-top: auto; padding: 1px 12px; background: #0007; border-radius: 10px; color: #f6d77a; }
+.ebanner { display: flex; align-items: center; gap: 18px; padding: 16px 20px; border: 2px solid #120b04; border-radius: 14px 8px 16px 10px; background: linear-gradient(100deg, var(--tone), #1d150e 80%); box-shadow: inset 0 0 0 1px var(--line), 0 5px 0 #0006; }
+.ebanner > img { flex: none; width: 104px; height: 104px; object-fit: contain; filter: drop-shadow(0 6px 5px #000b); }
+.ebanner h3 { margin: 0; font-size: 2rem; color: var(--cream-text); text-shadow: 3px 3px 0 #000; }
+.ebanner small { color: #f6d77a; }
+.ebanner p { margin: 4px 0 0; }
+.eitems { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.eitem { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; background: linear-gradient(#3a2816, #22170c); border: 2px solid #120b04; border-radius: 10px; box-shadow: inset 0 0 0 1px #7a5a2a; }
+.ehead { display: flex; align-items: center; gap: 8px; }
+.ehead img { flex: none; width: 48px; height: 48px; object-fit: contain; filter: drop-shadow(0 3px 3px #000b); }
+.ehead strong { font-size: 1.2rem; line-height: 1.15; }
+.eitem > span { font-size: 1.07rem; line-height: 1.25; }
+.ecost { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: auto; padding-top: 5px; border-top: 1px dashed #ffffff22; }
+.ecost small { color: var(--muted); font-size: 1.2rem; }
+.ecost div { display: flex; align-items: center; gap: 2px; }
+.ecost img { width: 32px; height: 32px; object-fit: contain; }
+.ecost b { font-size: 1.05rem; color: #f6d77a; }
+@media (max-width: 640px) {
+  .ecards, .ecards.year { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ecard.fest .eicon { width: 92px; height: 92px; }
+  .ecard.fest img { width: 70px; height: 70px; }
+  .ecard strong, .ecard.fest strong { font-size: 1.05rem; }
+  .ebanner { gap: 10px; padding: 10px; }
+  .ebanner > img { width: 64px; height: 64px; }
+  .ebanner h3 { font-size: 1.35rem; }
+  .eitems { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .eitem { padding: 6px; }
+  .ehead { gap: 5px; }
+  .ehead img { width: 34px; height: 34px; }
+  .ehead strong { font-size: 1.02rem; }
+  .eitem > span { font-size: .93rem; }
+  .ecost img { width: 26px; height: 26px; }
+  .ecost b { font-size: .92rem; }
+}

@@ -240,6 +240,9 @@
 /* ---------- Màn hình cảm ứng: không giữ hiệu ứng rê chuột sau khi chạm ---------- */
 @media (hover: none) {
   * { -webkit-tap-highlight-color: transparent; }
+  /* trạng thái rê chuột bị kẹt ở chỗ vừa chạm: bốn góc chỉ đi theo mục đang chọn */
+  nav a:not(.active):hover::after, nav a:not(.active):focus-visible::after,
+  .box:hover::after, .fact:hover::after, .tip:hover::after { opacity: 0; animation: none; }
   .mcard:hover, .bcard:hover, .rstop:hover, .rresume:hover, .rgoalrow:hover { transform: none; }
   .mcard:active, .bcard:active, .rstop:active, .rresume:active, .rgoalrow:active, .gsub:active, .mgroup:active { transform: scale(.97); }
 }

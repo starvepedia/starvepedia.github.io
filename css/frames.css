@@ -134,7 +134,7 @@ body { font-size: 23px; -webkit-text-stroke: .25px currentColor; }
 /* ---------- Cột trái đứng yên; cả trang chỉ dùng một thanh cuộn ---------- */
 @media (min-width: 1001px) { nav { position: sticky; top: 12px; } }
 /* cửa sổ thấp: thu cột trái để đủ 10 mục khi đứng yên */
-@media (min-width: 1001px) and (max-height: 809px) {
+@media (min-width: 1001px) and (max-height: 869px) {
   nav a { padding-top: 0; padding-bottom: 0; font-size: 1.2rem; }
   nav a img { width: 30px; height: 30px; }
 }
@@ -181,7 +181,8 @@ main[data-section="roadmap"],
 main[data-section="tips"],
 main[data-section="other"],
 main[data-section="mods"],
-main[data-section="support"] {
+main[data-section="support"],
+main[data-section="events"] {
   padding-bottom: 190px;
   background:
     var(--bg-top) 9px 32px / calc(100% - 18px) auto no-repeat,
@@ -200,7 +201,8 @@ main[data-section="roadmap"] > h2,
 main[data-section="tips"] > h2,
 main[data-section="other"] > h2,
 main[data-section="mods"] > h2,
-main[data-section="support"] > h2 { text-shadow: 3px 3px 0 #000, 0 0 16px #e8a73a88; }
+main[data-section="support"] > h2,
+main[data-section="events"] > h2 { text-shadow: 3px 3px 0 #000, 0 0 16px #e8a73a88; }
 main[data-section="mechanics"] { --bg-top: url("../img/bg_mech_top.svg"); --bg-low: url("../img/bg_mech_bottom.svg"); }
 main[data-section="characters"] { --bg-top: url("../img/bg_characters_top.svg"); --bg-low: url("../img/bg_mech_bottom.svg"); }
 main[data-section="mobs"] { --bg-top: url("../img/bg_mobs_top.svg"); --bg-low: url("../img/bg_low_eyes.svg"); }
@@ -213,4 +215,5 @@ main[data-section="roadmap"] { --bg-top: url("../img/bg_roadmap_top.svg"); --bg-
 main[data-section="tips"] { --bg-top: url("../img/bg_tips_top.svg"); --bg-low: url("../img/bg_low_forest.svg"); }
 main[data-section="other"] { --bg-top: url("../img/bg_other_top.svg"); --bg-low: url("../img/bg_low_forest.svg"); }
 main[data-section="mods"] { --bg-top: url("../img/bg_mods_top.svg"); --bg-low: url("../img/bg_low_hills.svg"); }
+main[data-section="events"] { --bg-top: url("../img/bg_other_top.svg"); --bg-low: url("../img/bg_low_eyes.svg"); }
 main[data-section="support"] { --bg-top: url("../img/bg_support_top.svg"); --bg-low: url("../img/bg_mech_bottom.svg"); }
