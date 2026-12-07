@@ -187,6 +187,7 @@ main[data-section="events"] {
   background:
     var(--bg-top) 9px 32px / calc(100% - 18px) auto no-repeat,
     var(--bg-low) left 9px bottom 23px / calc(100% - 18px) auto no-repeat,
+    radial-gradient(ellipse at 50% 100%, var(--tint, transparent), transparent 70%) left 9px bottom 23px / calc(100% - 18px) 260px no-repeat,
     linear-gradient(#2c2013, #2c2013) 9px 32px / calc(100% - 18px) calc(100% - 55px) no-repeat;
 }
 main[data-section="mechanics"] > h2,
@@ -217,3 +218,18 @@ main[data-section="other"] { --bg-top: url("../img/bg_other_top.svg"); --bg-low:
 main[data-section="mods"] { --bg-top: url("../img/bg_mods_top.svg"); --bg-low: url("../img/bg_low_hills.svg"); }
 main[data-section="events"] { --bg-top: url("../img/bg_events_top.svg"); --bg-low: url("../img/bg_events_bottom.svg"); }
 main[data-section="support"] { --bg-top: url("../img/bg_support_top.svg"); --bg-low: url("../img/bg_mech_bottom.svg"); }
+
+/* sắc riêng của từng mục, dùng cho quầng sáng cuối trang */
+main[data-section="mechanics"] { --tint: rgba(240,184,74, .2); }
+main[data-section="characters"] { --tint: rgba(240,168,90, .2); }
+main[data-section="mobs"] { --tint: rgba(180,216,106, .2); }
+main[data-section="items"] { --tint: rgba(240,176,96, .2); }
+main[data-section="biomes"] { --tint: rgba(143,216,160, .2); }
+main[data-section="plants"] { --tint: rgba(154,216,112, .2); }
+main[data-section="food"] { --tint: rgba(244,154,88, .2); }
+main[data-section="bosses"] { --tint: rgba(240,106,88, .2); }
+main[data-section="roadmap"] { --tint: rgba(240,204,104, .2); }
+main[data-section="tips"] { --tint: rgba(248,208,96, .2); }
+main[data-section="other"] { --tint: rgba(176,144,240, .2); }
+main[data-section="mods"] { --tint: rgba(120,188,240, .2); }
+main[data-section="support"] { --tint: rgba(248,128,152, .2); }

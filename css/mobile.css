@@ -181,6 +181,7 @@
     background:
       var(--bg-top) 3px 19px / calc(100% - 6px) auto no-repeat,
       var(--bg-low) left 3px bottom 14px / calc(100% - 6px) auto no-repeat,
+      radial-gradient(ellipse at 50% 100%, var(--tint, transparent), transparent 70%) left 3px bottom 14px / calc(100% - 6px) 130px no-repeat,
       linear-gradient(#2c2013, #2c2013) 3px 19px / calc(100% - 6px) calc(100% - 33px) no-repeat;
   }
   main::before { height: 24px; background-size: 92px 23px, 36px 24px, 36px 24px, calc(100% - 70px) 8px; }
