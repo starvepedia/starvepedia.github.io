@@ -362,7 +362,7 @@ button.variant > div { display: grid; justify-items: center; gap: 4px; }
 .vexample .vcrops { gap: 22px; }
 .vseasons { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
 .vseason { display: flex; flex-direction: column; gap: 8px; padding: 10px 8px; border: 1px solid #6b5535; border-radius: 8px; }
-.vseason > strong { text-align: center; font-size: 18px; color: #f2dc98; }
+.vseason > strong { text-align: center; font-size: 19px; color: #f2dc98; }
 .vseason > em { text-align: center; opacity: .6; padding: 12px 0; }
 .vseason .vcrops { padding: 6px 0; border-top: 1px dashed #5a472c; }
 .vcrops { display: flex; justify-content: space-evenly; align-items: flex-start; }
@@ -372,7 +372,7 @@ button.variant > div { display: grid; justify-items: center; gap: 4px; }
 .giantlink:hover, .giantlink:focus-visible { background: rgba(242, 220, 152, .12); border-color: #f2dc98; }
 .giantlink img { height: 84px; }
 .giantlink span { display: flex; flex-direction: column; text-align: left; gap: 4px; }
-.giantlink strong { font-size: 20px; color: #f2dc98; }
+.giantlink strong { font-size: 21px; color: #f2dc98; }
 /* thanh thời gian chu kỳ ra chiêu của boss */
 .rotation { display: flex; flex-direction: column; gap: 6px; padding: 10px 24px 4px 8px; background: rgba(0,0,0,.25); border: 1px solid var(--line); border-radius: 10px 6px 12px 8px; }
 .rlane { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 26px; }
@@ -579,7 +579,7 @@ button.variant > div { display: grid; justify-items: center; gap: 4px; }
 .tshot { display: block; padding: 8px; border: 2px solid #6b5433; border-image: none; border-radius: 12px; background: #17120d; color: inherit; text-align: center; cursor: zoom-in; }
 .tshot:hover { border-color: #e0bc6a; }
 .tshot img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
-.tshot strong { display: block; margin-top: 8px; color: #f0dca8; font-size: 18px; }
+.tshot strong { display: block; margin-top: 8px; color: #f0dca8; font-size: 19px; }
 .tshot small { display: block; opacity: .75; line-height: 1.4; }
 .tzoom { width: min(1500px, 94vw); max-height: 94vh; padding: 12px; border: 2px solid #e0bc6a; border-radius: 14px; background: #17120d; color: #e8dcc0; text-align: center; cursor: zoom-out; }
 .tzoom::backdrop { background: rgba(0, 0, 0, .85); }

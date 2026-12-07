@@ -119,10 +119,12 @@ h3, .tabs button { font-size: 1.6rem; }
 .chips button, #lang, #sound, #vol-down, #vol-up { font-size: 1.2rem; }
 
 /* phông game có nét mảnh: tăng cỡ và độ đậm để chữ nhỏ dễ đọc */
-body { font-size: 22px; -webkit-text-stroke: .25px currentColor; }
+/* góp ý người dùng: chữ hơi nhỏ, tăng toàn trang khoảng 1px (mọi cỡ rem tính theo đây) */
+html { font-size: 106.25%; }
+body { font-size: 23px; -webkit-text-stroke: .25px currentColor; }
 .hint, .quote { font-size: 1em; }
 .badge-stat small, .fact small { font-size: .9em; }
-.sources, footer { font-size: 17px; }
+.sources, footer { font-size: 18px; }
 .portrait-column small { font-size: .8em; }
 .brand p { font-size: 1.15rem; }
 .medal .plaque { font-size: 1.2rem; }
