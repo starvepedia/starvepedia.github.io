@@ -1,0 +1,245 @@
+/* Giao diện điện thoại. Nạp sau style.css và frames.css. */
+@media (max-width: 640px) {
+  body { font-size: 19px; padding-bottom: 92px; }
+
+  /* ---------- Đầu trang gọn một hàng ---------- */
+  header { gap: 6px; padding: 8px 8px 4px; }
+  .brand { gap: 8px; min-width: 0; }
+  .brand .logo { width: 42px; height: 42px; border-width: 2px; }
+  h1 { font-size: 1.9rem; }
+  .brand p { display: none; }
+  .top-buttons { gap: 2px; }
+  /* điện thoại đã có phím âm lượng */
+  .volume #vol-down, .volume #vol-up { display: none; }
+  .volume #sound { min-width: 0; font-size: 0; }
+  .volume #sound::before { content: attr(data-short); font-size: 1.2rem; }
+  #lang, #sound { border-width: 8px 12px; border-image-width: 8px 12px; white-space: nowrap; }
+  #lang { font-size: 1rem; }
+
+  /* ---------- Khung nội dung sát mép ---------- */
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 3px; }
+  main { min-width: 0; padding: 34px 12px 34px; }
+  main > h2, main:has(.pane) > h2 { font-size: 1.8rem; margin-bottom: 8px; }
+  h3, .tabs button { font-size: 1.35rem; }
+  .box { padding: 8px; }
+  .stack { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .stack > * { min-width: 0; }
+  footer { padding: 10px 12px 16px; font-size: 15px; }
+  .sources { font-size: 15px; }
+
+  /* ---------- Menu chính: thanh ô đồ dưới đáy, vuốt ngang ---------- */
+  nav {
+    position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; top: auto; margin: 0;
+    display: flex; flex-wrap: nowrap; gap: 4px; overflow-x: auto; scrollbar-width: none;
+    padding: 7px 6px calc(7px + env(safe-area-inset-bottom));
+    background: linear-gradient(#3a2816, #1b120a); border: 0; border-top: 3px solid #7a5a2a; border-radius: 0;
+    box-shadow: 0 -6px 18px #000b;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav::before, nav::after { display: none; }
+  nav a { flex: none; flex-direction: column; justify-content: flex-start; gap: 1px; width: calc((100vw - 32px) / 5.45); margin: 0; padding: 1px 0; border-width: 3px 4px; font-size: .78rem; line-height: 1.05; text-align: center; }
+  nav a img { width: 34px; height: 34px; }
+  nav a::after { inset: -3px; }
+  #totop { bottom: 96px; right: 6px; min-width: 0; font-size: 1.1rem; border-width: 8px 12px; border-image-width: 8px 12px; }
+  #totop small { display: none; }
+
+  /* ---------- Hàng nhóm: một hàng vuốt ngang thay vì nhiều hàng ---------- */
+  .mgroups:not(.related) { display: flex; gap: 5px; margin-bottom: 10px; padding-bottom: 4px; overflow-x: auto; scrollbar-width: thin; }
+  .mgroups:not(.related) .mgroup { flex: 0 0 92px; padding: 5px 4px; }
+  .mgroups:not(.related) .mgroup > div { flex-direction: column; justify-content: center; gap: 3px; font-size: .85rem; line-height: 1.05; text-align: center; }
+  .mgroups:not(.related) .mgroup img { width: 36px; height: 36px; }
+  .mgroups.rviews .mgroup, .mgroups.foodhalves .mgroup { flex: 1 1 0; min-width: 0; }
+  .mgroups.related { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .mgroups.related .mgroup { padding: 5px; }
+  .mgroups.related .mgroup > div { gap: 5px; font-size: .9rem; }
+  .mgroups.related img { width: 32px; height: 32px; }
+
+  .gsubs, .gsubs.four { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: thin; }
+  .gsubs .gsub, .gsubs.four .gsub { flex: 0 0 86px; }
+
+  .tabs { flex-wrap: wrap; gap: 2px; }
+  .tabs button, main:has(.pane) .tabs button { font-size: 1.05rem; border-width: 8px 12px; border-image-width: 8px 12px; }
+
+  /* ---------- Thẻ danh sách: hai cột ---------- */
+  .mcards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .mcard { min-width: 0; padding: 8px 4px 6px; }
+  .mportrait img { width: 72px; height: 72px; }
+  .mcard strong { font-size: 1.05rem; overflow-wrap: anywhere; }
+  .mstat img { width: 20px; height: 20px; }
+  .mstat b { font-size: .98rem; }
+  .mstat small { font-size: .68rem; }
+  .mcard .gnote { font-size: .8rem; }
+  .grecipe { flex-wrap: wrap; justify-content: center; }
+  .mlegend { gap: 4px 10px; font-size: .8rem; }
+  .bcard { padding: 8px; min-width: 0; }
+  .bland { width: 76px; height: 70px; }
+  .bname strong { font-size: 1.2rem; }
+
+  /* ---------- Thẻ trong trang chi tiết ---------- */
+  .vcards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .vcards.large, .vcards.large.plots { grid-template-columns: minmax(0, 1fr); }
+  .vcard { min-width: 0; padding: 8px 5px; }
+  .vcards.large:not(.plots):not(:has(.vrecipe)):not(:has(> :only-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* nút sang trang trước, sau */
+  .mtitle { gap: 6px; }
+  .mtitle h3 { font-size: 1.5rem; }
+  .chips.mstep button, .chips.mtop button { font-size: .85rem; line-height: 1.1; border-width: 7px 10px; border-image-width: 7px 10px; }
+  /* tên món nằm riêng một hàng, hai nút ở dưới */
+  .chips.mtop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+  .chips.mtop .mtitle { order: -1; grid-column: 1 / -1; justify-content: center; }
+  .chips.mtop > button { grid-row: 2; }
+  .chips.mtop > button:first-of-type { justify-self: start; }
+  .chips.mtop > button:last-of-type { justify-self: end; }
+  .rtasks { grid-template-columns: minmax(0, 1fr); }
+  .rtask { min-width: 0; }
+  .bcard .bstrip { flex-wrap: wrap; }
+  .ostages { display: grid; grid-template-columns: minmax(0, 1fr); }
+  /* bảng kỹ năng giữ cỡ đủ để chạm, vuốt ngang để xem */
+  .tree-wrap { overflow-x: auto; }
+  .tree-wrap .board { min-width: 640px; }
+  .vcards.flow { flex-direction: column; }
+  .mtitle img { width: 56px; height: 56px; }
+  .roster { gap: 4px; }
+  .portrait { height: 300px; }
+
+  /* ---------- Lộ trình ---------- */
+  .rsummary { gap: 10px; }
+  .rcounts { gap: 5px; }
+  .rcount { min-width: 0; padding: 6px 8px; }
+  .rcount b { font-size: 1.4rem; }
+  .rresume { flex-basis: 100%; }
+  .rstops { gap: 14px 8px; padding: 16px 6px 10px; }
+  .rstop { flex: 0 1 calc(33.33% - 8px); min-width: 0; padding: 12px 3px 5px; }
+  .rstop img { width: 42px; height: 42px; }
+  .rstop strong { font-size: .85rem; }
+  .rplan { grid-template-columns: minmax(0, 1fr); }
+  .rsides { grid-template-columns: minmax(0, 1fr); }
+
+  /* ---------- Trang chi tiết bớt dài ---------- */
+  .vart { min-height: 70px; }
+  .vart img:not(.vbadge) { width: auto; height: auto; max-height: 72px; }
+  .vart img.vbadge { width: 34px; height: 34px; }
+  .vcard strong { font-size: 1.15rem; }
+  /* các bước nối tiếp: mỗi bước một hàng ngang, hình bên trái */
+  .vcards.flow { gap: 2px; }
+  .vcards.flow .vcard { flex: none; display: grid; grid-template-columns: 72px minmax(0, 1fr); align-content: center; justify-items: start; column-gap: 8px; row-gap: 2px; text-align: left; }
+  .vcards.flow .vcard > * { grid-column: 2; }
+  .vcards.flow .vcard > .vart { grid-column: 1; grid-row: 1 / span 6; align-self: center; align-items: center; min-height: 60px; }
+  .vcards.flow .vart img:not(.vbadge) { max-height: 60px; }
+  .vcards.flow .varrow { transform: rotate(90deg); font-size: 1rem; line-height: 1; }
+  /* mẹo chơi: hình bên trái, chữ bên phải */
+  .tips { gap: 8px; text-align: left; }
+  .tip { grid-template-columns: 48px minmax(0, 1fr); justify-items: start; column-gap: 8px; }
+  .tip img { grid-row: 1 / span 2; align-self: center; width: 44px; height: 44px; }
+  .tip > :not(img) { grid-column: 2; }
+
+  /* ---------- Lộ trình: khiên mục tiêu thành từng hàng ---------- */
+  .rorderrow { padding: 8px; gap: 8px; }
+  .rsign { border-width: 10px 16px; border-image-width: 10px 16px; }
+  .rsign > div { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 8px; }
+  .rsign img { width: 32px; height: 32px; }
+  .rsign strong { font-size: 1.1rem; }
+  .rtrails { gap: 6px; }
+  .rorderrow .rtrail:has(> button) { flex-direction: column; align-items: stretch; gap: 6px; }
+  button.rboss { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 10px; align-items: center; width: 100%; padding: 3px 8px; text-align: left; background: #0006; border: 1px solid var(--line); border-radius: 9px; }
+  button.rboss .rshield { grid-row: 1 / span 2; width: 52px; height: 58px; }
+  button.rboss .rshield > img { top: 8px; width: 32px; height: 32px; }
+  button.rboss .rshield .rnum { min-width: 28px; font-size: .9rem; border-width: 2px 6px; border-image-width: 2px 6px; }
+  button.rboss > span { margin: 0; align-self: end; font-size: 1.05rem; }
+  button.rboss > small { align-self: start; }
+  .rboss::after { display: none; }
+  /* bảng trình tự đánh boss: khiên nhỏ, ba bốn con một hàng */
+  .rplanbosses { gap: 8px; padding: 10px 4px; }
+  .rplanbosses .rtrail { justify-content: center; gap: 8px 4px; }
+  div.rboss { width: 76px; }
+  div.rboss .rshield { width: 68px; height: 76px; }
+  div.rboss .rshield > img { top: 11px; width: 44px; height: 44px; }
+  div.rboss .rshield .rnum { min-width: 32px; font-size: 1rem; }
+  div.rboss > span { font-size: .85rem; }
+  div.rboss > small { font-size: .72rem; }
+  /* biển giai đoạn và mục gập */
+  .rbanner { grid-template-columns: 52px minmax(0, 1fr); gap: 8px 10px; padding: 10px; }
+  .rbanner > img { width: 52px; height: 52px; }
+  .rbanner h3 { font-size: 1.35rem; }
+  .rbanner > :nth-child(3) { grid-column: 1 / -1; justify-self: end; }
+  .rbanner > span:nth-child(3):empty { display: none; }
+  .rcollapse > summary { gap: 8px; }
+  .rcollapse > summary img { width: 40px; height: 40px; }
+  .rcollapse > summary strong { font-size: 1.15rem; }
+  .rcollapse > summary .rindex { font-size: 1.1rem; }
+  .rcollapse > summary .rfaces:has(img + img) { display: flex; flex-wrap: wrap; justify-content: center; width: 52px; }
+  .rcollapse > summary .rfaces:has(img + img) img { width: 25px; height: 25px; }
+  .rtrackslot .rbar { flex: none; }
+  .rcards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+
+  /* ---------- Ôm sát màn hình: khung gỗ mỏng, bớt lề ---------- */
+  header { padding: 6px 8px 0; }
+  .layout { padding: 0; }
+  main { margin-top: 2px; padding: 26px 9px 24px; }
+  main[data-section] {
+    padding-bottom: 84px;
+    background:
+      var(--bg-top) 3px 19px / calc(100% - 6px) auto no-repeat,
+      var(--bg-low) left 3px bottom 14px / calc(100% - 6px) auto no-repeat,
+      linear-gradient(#2c2013, #2c2013) 3px 19px / calc(100% - 6px) calc(100% - 33px) no-repeat;
+  }
+  main::before { height: 24px; background-size: 92px 23px, 36px 24px, 36px 24px, calc(100% - 70px) 8px; }
+  main::after { height: 19px; background-size: 42px 17px, 36px 19px, 36px 19px, calc(100% - 70px) 8px; }
+  main > h2, main:has(.pane) > h2 { margin-bottom: 6px; font-size: 1.6rem; line-height: 1.1; }
+  .box { padding: 7px 6px; border-width: 6px 6px; border-image-width: 6px; }
+  footer { padding-top: 6px; opacity: .8; }
+
+  /* ---------- Hàng nhóm và mục con gọn hơn ---------- */
+  .mgroups:not(.related) { gap: 4px; margin-bottom: 8px; scroll-snap-type: x proximity; }
+  .mgroups:not(.related) .mgroup { flex-basis: 82px; padding: 4px 3px; scroll-snap-align: center; }
+  .mgroups:not(.related) .mgroup > div { gap: 2px; font-size: .78rem; }
+  .mgroups:not(.related) .mgroup img { width: 30px; height: 30px; }
+  .gsubs { gap: 5px; padding: 5px; border-width: 2px; }
+  .gsubs .gsub, .gsubs.four .gsub { flex-basis: 74px; }
+  .gsub img { width: 32px; height: 32px; }
+  .gsub span { font-size: .75rem; line-height: 1.05; }
+
+  /* ---------- Tiêu đề, ô tìm, đầu mỗi cụm ---------- */
+  .mhead { gap: 0 8px; justify-content: center; text-align: center; }
+  .mhead h3 { flex: 1 0 100%; font-size: 1.3rem; }
+  .mhead span { font-size: .8rem; }
+  .gsearch { padding: 7px 12px; font-size: 1rem; }
+  .mlegend { font-size: .75rem; }
+  .mfamily { gap: 8px; }
+  .mfamily-head { gap: 8px; padding-bottom: 3px; }
+  .mfamily-head img { width: 28px; height: 28px; }
+  .mfamily-head h4 { font-size: 1.2rem; }
+
+  /* nút trước, sau: hai nửa bằng nhau cho dễ chạm */
+  .chips.mtop > button, .chips.mtop > button:first-of-type, .chips.mtop > button:last-of-type { justify-self: stretch; align-self: stretch; }
+  .chips.mstep { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+  .chips.mstep > * { align-self: stretch; }
+
+  /* tổng quan lộ trình: vòng phần trăm và ba ô số cùng một hàng */
+  .rsummary { gap: 8px; }
+  .rring { width: 82px; height: 82px; }
+  .rring b { font-size: 1.3rem; }
+  .rring small { font-size: .75rem; }
+  .rcounts { flex: 1; min-width: 0; }
+  .rcount { flex: 1; padding: 6px 2px; }
+  .rcount small { font-size: .72rem; line-height: 1.1; }
+  .rresume { padding: 8px 10px; }
+  .rresume img { width: 44px; height: 44px; }
+  .rresume strong { font-size: 1.15rem; }
+}
+
+/* ---------- Máy tính bảng: đầu trang không tràn, nút nhóm bốn cột ---------- */
+@media (min-width: 641px) and (max-width: 1000px) {
+  header { flex-wrap: wrap; justify-content: center; }
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .mgroups:not(.related):not(.rviews):not(.foodhalves) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mgroups:not(.related) .mgroup > div { font-size: 1rem; }
+  .mgroups:not(.related) .mgroup img { width: 36px; height: 36px; }
+}
+
+/* ---------- Màn hình cảm ứng: không giữ hiệu ứng rê chuột sau khi chạm ---------- */
+@media (hover: none) {
+  * { -webkit-tap-highlight-color: transparent; }
+  .mcard:hover, .bcard:hover, .rstop:hover, .rresume:hover, .rgoalrow:hover { transform: none; }
+  .mcard:active, .bcard:active, .rstop:active, .rresume:active, .rgoalrow:active, .gsub:active, .mgroup:active { transform: scale(.97); }
+}
