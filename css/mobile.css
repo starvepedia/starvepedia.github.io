@@ -250,3 +250,11 @@
 
 /* sơ đồ đấu trường phải đủ lớn để đọc */
 @media (max-width: 640px) { .vart img[src*="arena_"] { width: 100%; height: auto; max-height: none; } }
+
+/* tìm kiếm: tablet và điện thoại cho ô tìm xuống hàng riêng, khung kết quả rộng bằng màn hình */
+@media (max-width: 1000px) {
+  header { flex-wrap: wrap; }
+  #gfind { order: 3; flex: 1 0 100%; max-width: none; }
+  #gfind input { font-size: 16px; }
+  .fpanel { left: 0; right: 0; width: auto; max-height: calc(100vh - 220px); max-height: calc(100dvh - 220px); }
+}

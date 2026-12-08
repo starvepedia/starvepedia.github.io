@@ -918,3 +918,29 @@ button.rresume:hover, button.rresume:focus-visible { transform: translateY(-3px)
 @media (max-width: 640px) { .eintro { margin-top: 8px; padding: 5px 10px; font-size: .88rem; } }
 
 .vart img[src*="arena_"] { max-width: min(100%, 620px); height: auto !important; border-radius: 12px; }
+
+/* ---------- Thanh tìm kiếm toàn trang ---------- */
+#gfind { position: relative; flex: 1; min-width: 0; max-width: 520px; margin-left: auto; }
+#gfind input { width: 100%; box-sizing: border-box; padding: 9px 40px; font: inherit; font-size: 1.15rem; color: var(--cream-text); background: #140f0acc; border: 2px solid #8a6a38; border-radius: 12px 7px 14px 9px; box-shadow: inset 0 2px 8px #000a, 0 3px 0 #000; }
+#gfind input:focus { outline: none; border-color: #f6d77a; box-shadow: inset 0 2px 8px #000a, 0 0 12px #f2c85a88; }
+#gfind input::-webkit-search-cancel-button { display: none; }
+#gfind .ficon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 1rem; opacity: .75; pointer-events: none; }
+#gfind .fclear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); padding: 2px 9px; font-family: Arial, sans-serif; color: var(--muted); background: none; border: 0; cursor: pointer; }
+.fpanel { position: absolute; z-index: 60; top: calc(100% + 8px); left: 0; width: min(640px, 92vw); max-height: min(72vh, 640px); overflow: auto; overscroll-behavior: contain; padding: 12px; box-sizing: border-box; background: #1d160f; border: 2px solid #8a6a38; border-radius: 10px 16px 12px 14px; box-shadow: 0 16px 40px #000d; }
+.fpanel h4 { margin: 12px 0 6px; color: var(--gold); font-size: 1.15rem; font-weight: 400; }
+.fchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.fchip, .fmore { padding: 3px 10px; font: inherit; font-size: .98rem; color: var(--cream-text); background: #322619; border: 1px solid #6a5230; border-radius: 8px; cursor: pointer; }
+.fchip.active, .fchip:hover, .fmore:hover { border-color: #f6d77a; }
+.fchip.active { background: var(--red); }
+.fmore { display: block; margin: 8px auto 0; }
+.frows { display: grid; gap: 5px; }
+.frow { display: flex; align-items: center; gap: 12px; width: 100%; padding: 6px 10px; font: inherit; text-align: left; color: var(--cream-text); background: #2a2015; border: 1px solid #4d3b22; border-radius: 8px 5px 9px 6px; cursor: pointer; }
+.frow:hover, .frow.on { background: #3d2e1b; border-color: #f6d77a; }
+.frow img { width: 44px; height: 44px; flex: none; object-fit: contain; }
+.frow .fbody { display: flex; flex-direction: column; min-width: 0; }
+.frow strong { font-size: 1.15rem; font-weight: 400; }
+.frow .fkind { color: var(--muted); }
+.frow .fsnip { color: #cdbb92; overflow-wrap: anywhere; }
+.frow mark { color: #1d160f; background: #f2d27a; border-radius: 3px; }
+.found { outline: 3px solid #ffe27a; outline-offset: 3px; animation: found-glow 1s ease-in-out 3; }
+@keyframes found-glow { 50% { box-shadow: 0 0 22px 6px #ffd45a99; } }
