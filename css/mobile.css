@@ -247,3 +247,6 @@
   .mcard:hover, .bcard:hover, .rstop:hover, .rresume:hover, .rgoalrow:hover { transform: none; }
   .mcard:active, .bcard:active, .rstop:active, .rresume:active, .rgoalrow:active, .gsub:active, .mgroup:active { transform: scale(.97); }
 }
+
+/* sơ đồ đấu trường phải đủ lớn để đọc */
+@media (max-width: 640px) { .vart img[src*="arena_"] { width: 100%; height: auto; max-height: none; } }
